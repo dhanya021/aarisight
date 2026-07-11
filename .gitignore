@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+venv/
+.env
+*.safetensors
+*.ckpt
+*.pt
+*.bin
+data/raw/
+data/processed/
+.DS_Store
+Thumbs.db
