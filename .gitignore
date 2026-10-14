@@ -10,3 +10,23 @@ data/raw/
 data/processed/
 .DS_Store
 Thumbs.db
+
+
+# Dataset
+data/
+*.jpg
+*.jpeg
+*.png
+*.gif
+
+# Model weights
+*.safetensors
+*.ckpt
+*.pt
+*.bin
+*.pkl
+
+# Colab/Drive
+*.ipynb_checkpoints
+
+node_modules/

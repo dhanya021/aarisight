@@ -1,6 +1,3 @@
-# Fabric profiles: tensile strength and max safe bead load
-# Source: IS 1963 / ASTM D5034 textile standards
-
 FABRIC_PROFILES = {
     "silk": {
         "tensile_strength_n_per_cm": 35.0,
@@ -31,14 +28,35 @@ FABRIC_PROFILES = {
         "weight_gsm": 30,
         "elongation_at_break_pct": 30,
         "max_safe_bead_load_g_per_cm2": 0.15
-    }
+    },
+    "cotton": {
+        "tensile_strength_n_per_cm": 40.0,
+        "weight_gsm": 120,
+        "elongation_at_break_pct": 10,
+        "max_safe_bead_load_g_per_cm2": 0.55
+    },
+    "georgette": {
+        "tensile_strength_n_per_cm": 20.0,
+        "weight_gsm": 60,
+        "elongation_at_break_pct": 22,
+        "max_safe_bead_load_g_per_cm2": 0.28
+    },
+    "satin": {
+        "tensile_strength_n_per_cm": 30.0,
+        "weight_gsm": 100,
+        "elongation_at_break_pct": 16,
+        "max_safe_bead_load_g_per_cm2": 0.40
+    },
 }
 
 EMBELLISHMENT_WEIGHTS = {
-    "metallic_beads": 0.8,   # g/cm2
-    "glass_beads": 0.5,
-    "sequins": 0.2,
-    "zardosi_wire": 0.6
+    "metallic_beads": 0.80,
+    "glass_beads": 0.50,
+    "sequins": 0.20,
+    "zardosi_wire": 0.60,
+    "pearls": 0.45,
+    "dabka": 0.55,
+    "sitara": 0.15,
 }
 
 def get_fabric(fabric_name: str) -> dict:
