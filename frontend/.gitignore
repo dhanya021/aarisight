@@ -22,3 +22,16 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+venv/
+venv311/
+node_modules/
+__pycache__/
+*.pyc
+.env
+*.pt
+*.safetensors
+*.ckpt
+temp_uploads/
+generated_test.png
+results_graphs/*.pdf

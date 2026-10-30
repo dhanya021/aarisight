@@ -1,6 +1,6 @@
 /* Base Reset */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *, *::before, *::after {
@@ -10,7 +10,7 @@
 }
 
 body {
-  background-color: #0f0f23;
-  color: #f8fafc;
+  background-color: #EAEDE6;
+  color: #30372F;
   min-height: 100vh;
 }

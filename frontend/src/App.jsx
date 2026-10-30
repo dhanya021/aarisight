@@ -261,9 +261,9 @@ export default function App() {
 
   // Helper: Score color calculation
   const getScoreColor = (score) => {
-    if (score >= 75) return "#10b981"; // GREEN (Safe)
-    if (score >= 50) return "#f59e0b"; // AMBER (Warning)
-    return "#ef4444"; // RED (Infeasible)
+    if (score >= 75) return "#56805A"; // GREEN (Safe - Success)
+    if (score >= 50) return "#D97706"; // AMBER (Warning - Orange/Amber)
+    return "#B85F55"; // RED (Infeasible - Error)
   };
 
   const getScoreVerdict = (score) => {
@@ -275,26 +275,26 @@ export default function App() {
   const getZoneColor = (label) => {
     switch (label) {
       case "GREEN":
-        return "#10b981";
+        return "#56805A";
       case "AMBER":
-        return "#f59e0b";
+        return "#D97706";
       case "RED":
-        return "#ef4444";
+        return "#B85F55";
       default:
-        return "#6b7280";
+        return "#73796F";
     }
   };
 
   const getZoneBg = (label) => {
     switch (label) {
       case "GREEN":
-        return "rgba(16, 185, 129, 0.16)";
+        return "rgba(86, 128, 90, 0.16)";
       case "AMBER":
-        return "rgba(245, 158, 11, 0.18)";
+        return "rgba(217, 119, 6, 0.16)";
       case "RED":
-        return "rgba(239, 68, 68, 0.22)";
+        return "rgba(184, 95, 85, 0.16)";
       default:
-        return "rgba(255, 255, 255, 0.05)";
+        return "rgba(48, 55, 47, 0.05)";
     }
   };
 
@@ -308,7 +308,6 @@ export default function App() {
       {/* Top Navigation Bar */}
       <header className="navbar">
         <div className="brand-container">
-          <div className="brand-icon">🪡</div>
           <div>
             <h1 className="brand-title">AariSight</h1>
             <p className="brand-subtitle">
@@ -340,7 +339,6 @@ export default function App() {
           className={`tab-btn ${activeTab === "generator" ? "active" : ""}`}
           onClick={() => setActiveTab("generator")}
         >
-          <span className="tab-icon">✨</span>
           <span className="tab-title">Motif Generator</span>
           <span className="tab-pill">AI Synthesis</span>
         </button>
@@ -349,7 +347,6 @@ export default function App() {
           className={`tab-btn ${activeTab === "analyzer" ? "active" : ""}`}
           onClick={() => setActiveTab("analyzer")}
         >
-          <span className="tab-icon">🔬</span>
           <span className="tab-title">Feasibility Analyzer</span>
           <span className="tab-pill">Physics Engine</span>
         </button>
@@ -445,7 +442,7 @@ export default function App() {
                     <span>Synthesizing Motif (LoRA + SD v1.5)...</span>
                   </span>
                 ) : (
-                  <span>✨ Generate Aari Motif</span>
+                  <span>Generate Aari Motif</span>
                 )}
               </button>
 
@@ -512,7 +509,6 @@ export default function App() {
                   </div>
                 ) : (
                   <div className="empty-placeholder">
-                    <div className="placeholder-pattern">🪡</div>
                     <h3>No Motif Generated Yet</h3>
                     <p>
                       Enter a design prompt, choose your base fabric, and click{" "}
@@ -693,7 +689,6 @@ export default function App() {
 
               {!analysisResult && !analyzerLoading && (
                 <div className="empty-placeholder">
-                  <div className="placeholder-pattern">🔬</div>
                   <h3>Awaiting Motif Analysis</h3>
                   <p>
                     Select an embroidery motif image along with your fabric and embellishment

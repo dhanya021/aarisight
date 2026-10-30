@@ -5,11 +5,38 @@ from .fabric_profiles import get_fabric, get_embellishment_weight
 GRID_SIZE = 4  # 4x4 = 16 zones
 
 def calculate_sdi(image_gray: np.ndarray) -> float:
-    """Stitch Density Index: ratio of dark pixels (thread/bead) to total pixels."""
-    # Dark pixels = pixel value below 200 (thread/bead coverage)
-    dark_pixels = np.sum(image_gray < 200)
-    total_pixels = image_gray.size
-    return (dark_pixels / total_pixels) * 100
+    """
+    Stitch Density Index using adaptive thresholding.
+    More accurate than fixed threshold — handles lighting variation
+    and fabric texture in real embroidery images.
+    """
+    if image_gray.size == 0:
+        return 0.0
+
+    # Use Gaussian adaptive threshold for local texture analysis
+    blurred = cv2.GaussianBlur(image_gray, (5, 5), 0)
+
+    # Adaptive threshold — compares each pixel to local neighborhood mean
+    adaptive = cv2.adaptiveThreshold(
+        blurred, 255,
+        cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+        cv2.THRESH_BINARY_INV,
+        blockSize=11,
+        C=2
+    )
+
+    # Also apply Otsu on the blurred image for hybrid approach
+    _, otsu = cv2.threshold(blurred, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+
+    # Combine both — pixel must be dark in EITHER method
+    combined = cv2.bitwise_or(adaptive, otsu)
+
+    dark_pixels = np.sum(combined == 255)
+    total_pixels = combined.size
+    sdi = (dark_pixels / total_pixels) * 100
+
+    # Clamp to 0-100
+    return float(np.clip(sdi, 0.0, 100.0))
 
 def calculate_zonal_sdi(image_gray: np.ndarray) -> np.ndarray:
     """Compute SDI for each zone in a 4x4 grid."""

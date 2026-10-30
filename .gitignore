@@ -30,3 +30,13 @@ data/
 *.ipynb_checkpoints
 
 node_modules/
+venv311/
+node_modules/
+__pycache__/
+*.pyc
+.env
+*.pt
+*.safetensors
+*.ckpt
+temp_uploads/
+generated_test.png
