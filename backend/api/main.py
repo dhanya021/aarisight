@@ -21,6 +21,8 @@ app.add_middleware(
 UPLOAD_DIR = "temp_uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
+NEG = "person, model, mannequin, hands, face, full garment, saree, blouse, dress, clothing, background, blurry, text, watermark, logo, low quality"
+
 LORA_PATH = os.path.join(
     os.path.dirname(__file__), '..', 'models', 'aarisight_lora_FINAL.pt'
 )
@@ -118,16 +120,22 @@ async def generate(request: dict):
 
     try:
         device = "cuda" if torch.cuda.is_available() else "cpu"
-        enhanced = f"sks_aari {prompt}, Indian traditional handwork embroidery motif, detailed stitching"
-
+        
+        enhanced = f"sks_aari {prompt}, close-up, flat lay, Indian traditional handwork embroidery motif, detailed stitching"
+        
         print(f"⚡ Generating: {prompt[:60]}...")
+
+        seed = request.get("seed")
+        gen = torch.Generator(device).manual_seed(int(seed)) if seed is not None else None
 
         with torch.inference_mode():
             image = pipe(
                 enhanced,
-                num_inference_steps=25,
-                guidance_scale=7.5,
-                width=512, height=512
+                negative_prompt=NEG,
+                num_inference_steps=30,
+                guidance_scale=8,
+                width=512, height=512,
+                generator=gen
             ).images[0]
 
         buffer = io.BytesIO()

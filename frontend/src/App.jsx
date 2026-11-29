@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import "./App.css";
 
-const API_BASE = "http://127.0.0.1:8000";
-
+// const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = import.meta.env.VITE_API_URL ?? "/api";
 const DEFAULT_FABRICS = [
   { id: "silk", name: "Silk", gsm: 80, safeLoad: "0.45 g/cm²", desc: "Medium tensile, elegant luster" },
   { id: "chiffon", name: "Chiffon", gsm: 40, safeLoad: "0.25 g/cm²", desc: "Sheer, lightweight, delicate" },
@@ -327,7 +327,7 @@ export default function App() {
             {serverOnline === true
               ? "FastAPI Connected"
               : serverOnline === false
-              ? "FastAPI Disconnected (127.0.0.1:8000)"
+              ? "FastAPI Disconnected"
               : "Checking Backend..."}
           </span>
         </div>

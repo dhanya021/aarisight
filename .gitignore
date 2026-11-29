@@ -40,3 +40,4 @@ __pycache__/
 *.ckpt
 temp_uploads/
 generated_test.png
+backend/models/*.pt
