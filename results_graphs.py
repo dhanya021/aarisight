@@ -57,7 +57,7 @@ colors = [ieee_color(s) for s in scores]
 bars = ax.bar(FABRICS, scores, color=colors, edgecolor='black', linewidth=0.6, width=0.6)
 ax.axhline(y=75, color=C_GREEN, linestyle='--', linewidth=0.8, label='Safe threshold (75%)')
 ax.axhline(y=50, color=C_AMBER, linestyle=':', linewidth=0.8, label='Warning threshold (50%)')
-ax.set_title('Fig. 8.1: Feasibility Score by Fabric Type (Metallic Beads)', fontsize=11)
+ax.set_title('Fig. 8.1:    Feasibility Score by Fabric Type (Metallic Beads)', fontsize=11)
 ax.set_xlabel('Fabric Type')
 ax.set_ylabel('Feasibility Score (%)')
 ax.set_ylim(0, 115)
