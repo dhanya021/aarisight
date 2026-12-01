@@ -41,3 +41,9 @@ __pycache__/
 temp_uploads/
 generated_test.png
 backend/models/*.pt
+
+backend/dataset/
+frontend/backup_pre_color_update/
+/package.json
+/package-lock.json
+/test_motif.png
